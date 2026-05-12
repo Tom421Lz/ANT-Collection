@@ -1,0 +1,68 @@
+<view class="page">
+
+<!-- 顶部轮播 -->
+<swiper class="banner" autoplay circular interval="3000" duration="600">
+  <swiper-item>
+    <image class="banner-img" src="/images/ant1.png" mode="aspectFill" />
+    <view class="banner-mask"></view>
+    <view class="banner-text">
+      <view class="logo">蚁圈</view>
+      <view class="banner-title">用于训练蚂蚁计数模型</view>
+      <view class="banner-subtitle">分享 · 观察 · 热爱</view>
+    </view>
+  </swiper-item>
+
+  <swiper-item>
+    <image class="banner-img" src="/images/ant2.png" mode="aspectFill" />
+    <view class="banner-mask"></view>
+    <view class="banner-text">
+      <view class="logo">蚁圈</view>
+      <view class="banner-title">上传你的蚂蚁照片</view>
+      <view class="banner-subtitle">帮助提升模型识别准确率</view>
+    </view>
+  </swiper-item>
+</swiper>
+
+<!-- 上传卡片 -->
+<view class="card">
+  <view class="card-title">上传蚂蚁照片</view>
+
+  <view class="name-box" bindtap="inputWechatName">
+    <view>
+      <view class="label">微信昵称</view>
+      <view class="desc">{{name ? name : '点击输入微信名'}}</view>
+    </view>
+    <view class="arrow">›</view>
+  </view>
+
+  <view class="upload-box" bindtap="chooseImage">
+    <view class="plus">＋</view>
+    <view class="upload-title">选择照片</view>
+    <view class="upload-desc">支持 JPG / PNG 图片</view>
+  </view>
+
+  <image
+    wx:if="{{imagePath}}"
+    src="{{imagePath}}"
+    class="preview"
+    mode="aspectFill"
+  />
+
+  <view class="safe-box">
+    <view class="safe-title">安全提示</view>
+    <view class="safe-item">✓ 请勿上传违法违规内容</view>
+    <view class="safe-item">✓ 请勿上传他人隐私信息</view>
+    <view class="safe-item">✓ 图片将用于训练蚂蚁计数模型</view>
+    <view class="safe-item">✓ 平台会审核内容，确保社区安全</view>
+  </view>
+
+  <button class="submit" bindtap="submit">
+    提交照片
+  </button>
+
+  <button class="list-btn" bindtap="goList">
+    查看图片墙
+  </button>
+</view>
+
+</view>

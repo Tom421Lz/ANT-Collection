@@ -1,0 +1,24 @@
+<view class="container">
+  <view class="title">蚁圈图片墙</view>
+
+  <view wx:if="{{imageList.length === 0}}" class="empty">
+    暂时还没有图片
+  </view>
+
+  <view class="grid">
+    <view class="card" wx:for="{{imageList}}" wx:key="index">
+      <image
+        class="photo"
+        src="{{item.image}}"
+        mode="aspectFill"
+        bindtap="previewImage"
+        data-url="{{item.image}}"
+      />
+
+      <view class="info">
+        <view class="name">{{item.name}}</view>
+        <view class="time">{{item.time}}</view>
+      </view>
+    </view>
+  </view>
+</view>
