@@ -1,10 +1,12 @@
 {
   "pages": [
     "pages/index/index",
-    "pages/list/list"
+    "pages/list/list",
+    "pages/me/me",
+    "pages/user/user"
   ],
   "window": {
-    "navigationBarTitleText": "蚁圈图片收集",
+    "navigationBarTitleText": "蚂蚁计数",
     "navigationBarBackgroundColor": "#ffffff",
     "navigationBarTextStyle": "black"
   },

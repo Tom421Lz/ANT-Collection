@@ -1,0 +1,26 @@
+<view class="container">
+  <view class="header">
+    <view class="avatar">
+      <view class="avatar-img"></view>
+    </view>
+    <view class="meta">
+      <view class="name">{{name || '用户'}}</view>
+      <view class="sub">共 {{items.length}} 张</view>
+    </view>
+  </view>
+
+  <view wx:if="{{items.length === 0}}" class="empty">暂无图片</view>
+
+  <view class="grid" wx:else>
+    <view class="card" wx:for="{{items}}" wx:key="index">
+      <image
+        class="photo"
+        src="{{item.image}}"
+        mode="aspectFill"
+        bindtap="previewImage"
+        data-url="{{item.image}}"
+      />
+      <view class="time">{{item.time}}</view>
+    </view>
+  </view>
+</view>

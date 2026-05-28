@@ -1,0 +1,45 @@
+<view class="container">
+  <view class="header">
+    <image wx:if="{{userProfile && userProfile.avatarUrl}}" class="avatar" src="{{userProfile.avatarUrl}}" mode="aspectFill" />
+    <view wx:else class="avatar"></view>
+
+    <view class="meta">
+      <view class="name">{{userProfile && userProfile.nickName ? userProfile.nickName : '微信用户'}}</view>
+      <view class="sub">{{hasSession ? '已建立账号会话' : '未建立账号会话'}}</view>
+    </view>
+
+    <button class="btn" bindtap="goHome">返回</button>
+  </view>
+
+  <view class="actions">
+    <button class="btn-primary" bindtap="refresh">刷新</button>
+    <button class="btn-danger" bindtap="logout" wx:if="{{hasSession}}">退出登录</button>
+  </view>
+
+  <view class="section-title">等级</view>
+  <view class="level-card">
+    <view class="level-big">Lv.{{level}}</view>
+    <view class="level-sub">经验 {{exp}}</view>
+  </view>
+
+  <view class="section-title">我的上传</view>
+  <view wx:if="{{items.length === 0}}" class="empty">暂无记录</view>
+
+  <view class="grid" wx:else>
+    <view class="card" wx:for="{{items}}" wx:key="id">
+      <image
+        class="photo"
+        src="{{item.image}}"
+        mode="aspectFill"
+        bindtap="previewImage"
+        data-url="{{item.image}}"
+      />
+      <view class="del" bindtap="deleteImage" data-id="{{item.id}}">×</view>
+
+      <view class="info">
+        <view class="time">{{item.time}}</view>
+      </view>
+    </view>
+  </view>
+</view>
+

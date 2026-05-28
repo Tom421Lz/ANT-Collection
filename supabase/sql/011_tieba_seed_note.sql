@@ -1,0 +1,11 @@
+-- Optional: initialize exp based on existing activity (run manually if needed)
+-- update public.wx_users u
+-- set exp = coalesce(p.cnt,0) * 5 + coalesce(r.cnt,0)
+-- from (
+--   select openid, count(*) cnt from public.tb_posts group by openid
+-- ) p
+-- full join (
+--   select openid, count(*) cnt from public.tb_replies group by openid
+-- ) r on r.openid = p.openid
+-- where u.openid = coalesce(p.openid, r.openid);
+
