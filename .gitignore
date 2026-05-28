@@ -1,0 +1,16 @@
+node_modules/
+**/node_modules/
+
+# local secrets / env
+.env
+.env.*
+
+# build artifacts
+dist/
+build/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
